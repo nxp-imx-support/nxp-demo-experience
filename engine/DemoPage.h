@@ -1,6 +1,6 @@
 /****************************************************************************
 **
-** Copyright 2021-2022 NXP
+** Copyright 2021-2022,2024 NXP
 **
 ** SPDX-License-Identifier: BSD-2-Clause
 **
@@ -47,7 +47,7 @@ public:
 
 private:
     DemoModel *modelDemo = new DemoModel;
-    QString DEMOPATH = "/home/root/.nxp-demo-experience";
+    QString DEMOPATH = "/opt/gopoint-apps";
 
 };
 

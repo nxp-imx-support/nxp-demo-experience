@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2021 NXP
+** Copyright 2021,2024 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -112,7 +112,7 @@ Rectangle{
                     anchors.verticalCenter: parent.verticalCenter
                     source: modelData[6] ? "file:" + modelData[6]
                                          : modelData[5] ? "file:" + modelData[5]
-                                         : "file:/home/root/.nxp-demo-experience/icon/cube-solid.svg"
+                                         : "file:/opt/gopoint-apps/icon/cube-solid.svg"
                     width: convertDoubleToInt(appWindow.width * 0.12);
                     fillMode: Image.PreserveAspectFit
                     Component.onCompleted:{

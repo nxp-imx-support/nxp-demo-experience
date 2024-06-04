@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2021-2023 NXP
+** Copyright 2021-2024 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -251,7 +251,7 @@ Rectangle {
         height: 50
         Text {
             anchors.fill: parent
-            text: " Version 4.8\n Copyright 2019-2024 NXP\n Uses LGPL-3.0 libraries"
+            text: " Version 4.9\n Copyright 2019-2024 NXP\n Uses LGPL-3.0 libraries"
             color: "Black"
             font.family: "Nunito"
             font.pointSize: convertDoubleToInt(10)
