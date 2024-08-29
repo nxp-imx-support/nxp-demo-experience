@@ -1,8 +1,8 @@
 NXP Software Content Register
 
 Package:                    nxp-demo-experience
-Version:                    4.9
-Date:                       June 2024
+Version:                    4.10
+Date:                       September 2024
 Outgoing License:           BSD-2-Clause
 License File:               LICENSE.txt
 Package Category:           Demo application

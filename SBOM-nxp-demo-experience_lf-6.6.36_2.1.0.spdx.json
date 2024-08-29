@@ -1,0 +1,64 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2024-08-29T20:39:40Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.20"
+  },
+  "name": "nxp-demo-experience-lf-6.6.36_2.1.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/nxp-demo-experience",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-695c763f-67ea-481b-835d-2fcc93c37cb5",
+      "name": "nxp-demo-experience",
+      "versionInfo": "lf-6.6.36_2.1.0",
+      "licenseConcluded": "(BSD-2-Clause)",
+      "licenseDeclared": "(BSD-2-Clause)",
+      "downloadLocation": "https://github.com/nxp-imx-support/nxp-demo-experience",
+      "originator": "Organization: NXP",
+      "supplier": "Organization: NXP",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-03f63ce1-bbcc-4af6-aaec-295f4cbe651c",
+      "name": "qtkeychain",
+      "versionInfo": "0.14.1",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "homepage": "NOASSERTION",
+      "downloadLocation": "http://http.debian.net/debian/pool/main/q/qtkeychain",
+      "originator": "Organization: debian",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:deb/debian/qtkeychain@0.14.1-1",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "009d9ade-a621-4dea-b544-09660c34ab69",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-695c763f-67ea-481b-835d-2fcc93c37cb5"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-695c763f-67ea-481b-835d-2fcc93c37cb5",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-03f63ce1-bbcc-4af6-aaec-295f4cbe651c"
+    }
+  ]
+}
