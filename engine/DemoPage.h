@@ -2,7 +2,7 @@
 **
 ** Copyright 2021-2022,2024 NXP
 **
-** SPDX-License-Identifier: BSD-2-Clause
+** SPDX-License-Identifier: BSD-3-Clause
 **
 ****************************************************************************/
 

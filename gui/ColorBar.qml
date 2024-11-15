@@ -56,45 +56,16 @@ Item {
     Rectangle{
         id: stripe1
         anchors.top: parent.top
-        color: "#f9b500"
         anchors.left: parent.left
-        width: convertDoubleToInt(appWindow.width * 0.28)
+        width: convertDoubleToInt(appWindow.width)
         height: convertDoubleToInt(appWindow.height * 0.010)
-    }
-
-    Rectangle{
-        id: stripe2
-        anchors.top: parent.top
-        color: "#928647"
-        anchors.left: stripe1.right
-        width: convertDoubleToInt(appWindow.width * 0.08)
-        height: convertDoubleToInt(appWindow.height * 0.010)
-    }
-
-    Rectangle{
-        id: stripe3
-        anchors.top: parent.top
-        color: "#7bb1db"
-        anchors.left: stripe2.right
-        width: convertDoubleToInt(appWindow.width * 0.28)
-        height: convertDoubleToInt(appWindow.height * 0.010)
-    }
-
-    Rectangle{
-        id: stripe4
-        anchors.top: parent.top
-        color: "#6d9b46"
-        anchors.left: stripe3.right
-        width: convertDoubleToInt(appWindow.width * 0.08)
-        height: convertDoubleToInt(appWindow.height * 0.010)
-    }
-
-    Rectangle{
-        id: stripe5
-        anchors.top: parent.top
-        color: "#c9d200"
-        anchors.left: stripe4.right
-        width: convertDoubleToInt(appWindow.width * 0.28)
-        height: convertDoubleToInt(appWindow.height * 0.010)
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0.1; color: "#F9B500" }
+            GradientStop { position: 0.45; color: "#69CA00" }
+            GradientStop { position: 0.55; color: "#69CA00" }
+            GradientStop { position: 0.9; color: "#0EAFE0" }
+            GradientStop { position: 1.0; color: "#0EAFE0" }
+        }
     }
 }

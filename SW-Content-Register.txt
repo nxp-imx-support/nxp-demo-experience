@@ -1,14 +1,13 @@
 NXP Software Content Register
 
 Package:                    nxp-demo-experience
-Version:                    4.10
-Date:                       September 2024
-Outgoing License:           BSD-2-Clause
+Version:                    4.11
+Date:                       December 2024
+Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.2 October 2023
 License File:               LICENSE.txt
 Package Category:           Demo application
 Type of content:            Source code
 Description and comments:   GoPoint for i.MX Applications Processors launcher source code
 Release Location:           https://github.com/nxp-imx-support/nxp-demo-experience
-Origin:                     NXP (BSD-2-Clause)
-                            Font Awesome (CC-BY-4.0) https://fontawesome.com/icons
+Origin:                     NXP (BSD-3-Clause)
                             The Qt Company Ltd. (BSD-3-Clause)

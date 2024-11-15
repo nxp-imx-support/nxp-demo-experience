@@ -99,7 +99,7 @@ ToolBar {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 color: "#20272D"
-                text: "GoPoint for i.MX Application Processors"
+                text: "GoPoint for i.MX Applications Processors"
                 font.family: "Nunito"
                 padding: convertDoubleToInt(appWindow.height * 0.020)
             }

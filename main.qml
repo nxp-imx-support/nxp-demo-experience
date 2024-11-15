@@ -67,7 +67,7 @@ ApplicationWindow {
     minimumWidth: swidth
     minimumHeight: sheight
 
-    title: "GoPoint for i.MX Application Processors"
+    title: "GoPoint for i.MX Applications Processors"
 
 
     function convertDoubleToInt (x) {
