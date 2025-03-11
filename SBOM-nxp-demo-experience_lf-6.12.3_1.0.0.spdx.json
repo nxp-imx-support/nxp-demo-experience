@@ -2,29 +2,29 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2024-11-27T07:04:28Z",
+    "created": "2025-03-04T09:23:17Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.20"
   },
-  "name": "nxp-demo-experience-lf-6.6.52_2.2.0",
+  "name": "nxp-demo-experience-lf-6.12.3_1.0.0",
   "dataLicense": "CC0-1.0",
   "hasExtractedLicensingInfos": [
     {
-      "licenseId": "LicenseRef-bf9973bb-8090-4f76-adea-710fd5e3efbc",
+      "licenseId": "LicenseRef-3189476f-5b70-4a90-9c18-5da934503c05",
       "extractedText": "NONE",
-      "name": "LA_OPT_Online Code Hosting NXP_Software_License - v1.2 October 2023"
+      "name": "LA_OPT_Online Code Hosting NXP_Software_License - v1.3 December 2024"
     }
   ],
-  "documentNamespace": "https://nxp.com/spdx/c46b1c9b-55fb-4472-82cd-9584eb01c0e7",
+  "documentNamespace": "https://nxp.com/spdx/a390b791-f81c-4446-acba-439dd8499b91",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-c46b1c9b-55fb-4472-82cd-9584eb01c0e7",
+      "SPDXID": "SPDXRef-package-a390b791-f81c-4446-acba-439dd8499b91",
       "name": "nxp-demo-experience",
-      "versionInfo": "lf-6.6.52_2.2.0",
-      "licenseConcluded": "(LicenseRef-bf9973bb-8090-4f76-adea-710fd5e3efbc)",
-      "licenseDeclared": "(LicenseRef-bf9973bb-8090-4f76-adea-710fd5e3efbc)",
+      "versionInfo": "lf-6.12.3_1.0.0",
+      "licenseConcluded": "(LicenseRef-3189476f-5b70-4a90-9c18-5da934503c05)",
+      "licenseDeclared": "(LicenseRef-3189476f-5b70-4a90-9c18-5da934503c05)",
       "downloadLocation": "https://github.com/nxp-imx-support/nxp-demo-experience",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
@@ -60,10 +60,10 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-c46b1c9b-55fb-4472-82cd-9584eb01c0e7"
+      "relatedSpdxElement": "SPDXRef-package-a390b791-f81c-4446-acba-439dd8499b91"
     },
     {
-      "spdxElementId": "SPDXRef-package-c46b1c9b-55fb-4472-82cd-9584eb01c0e7",
+      "spdxElementId": "SPDXRef-package-a390b791-f81c-4446-acba-439dd8499b91",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-package-03f63ce1-bbcc-4af6-aaec-295f4cbe651c"
     }
