@@ -1,9 +1,9 @@
 NXP Software Content Register
 
 Package:                    nxp-demo-experience
-Version:                    4.12
-Date:                       March 2025
-Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.3 December 2024 
+Version:                    4.13
+Date:                       June 2025
+Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
 License File:               LICENSE.txt
 Package Category:           Demo application
 Type of content:            Source code
