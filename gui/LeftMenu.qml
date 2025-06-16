@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2021-2024 NXP
+** Copyright 2021-2025 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
