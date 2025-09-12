@@ -2,13 +2,13 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2025-06-17T21:05:51Z",
+    "created": "2025-09-09T23:51:28Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.20"
   },
-  "name": "nxp-demo-experience-lf-6.12.20_2.0.0",
+  "name": "nxp-demo-experience-lf-6.12.34_2.1.0",
   "dataLicense": "CC0-1.0",
   "hasExtractedLicensingInfos": [
     {
@@ -17,15 +17,15 @@
       "name": "LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025"
     }
   ],
-  "documentNamespace": "https://nxp.com/spdx/7531358e-dc67-41e9-8b31-ca2c76f6ec45",
+  "documentNamespace": "https://nxp.com/spdx/365c7538-0fe9-4454-8aec-de7083cbc287",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-7531358e-dc67-41e9-8b31-ca2c76f6ec45",
+      "SPDXID": "SPDXRef-package-365c7538-0fe9-4454-8aec-de7083cbc287",
       "name": "nxp-demo-experience",
-      "versionInfo": "lf-6.12.20_2.0.0",
+      "versionInfo": "lf-6.12.34_2.1.0",
       "licenseConcluded": "(LicenseRef-babf777f-042b-42df-a5bf-638993427038)",
       "licenseDeclared": "(LicenseRef-babf777f-042b-42df-a5bf-638993427038)",
-      "downloadLocation": "https://github.com/nxp-imx-support/nxp-demo-experience",
+      "downloadLocation": "NOASSERTION",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
@@ -60,10 +60,10 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-7531358e-dc67-41e9-8b31-ca2c76f6ec45"
+      "relatedSpdxElement": "SPDXRef-package-365c7538-0fe9-4454-8aec-de7083cbc287"
     },
     {
-      "spdxElementId": "SPDXRef-package-7531358e-dc67-41e9-8b31-ca2c76f6ec45",
+      "spdxElementId": "SPDXRef-package-365c7538-0fe9-4454-8aec-de7083cbc287",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-package-03f63ce1-bbcc-4af6-aaec-295f4cbe651c"
     }
