@@ -251,7 +251,7 @@ Rectangle {
         height: 50
         Text {
             anchors.fill: parent
-            text: " Version 4.14\n Copyright 2019-2025 NXP\n Uses LGPL-3.0 libraries"
+            text: " Version 4.15\n Copyright 2019-2025 NXP\n Uses LGPL-3.0 libraries"
             color: "Black"
             font.family: "Nunito"
             font.pointSize: convertDoubleToInt(10)
