@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2019-2021, 2023-2024 NXP
+** Copyright 2019-2026 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -50,68 +50,58 @@
 **
 ****************************************************************************/
 
-import QtQuick 2.12
-import QtQuick.Layouts 1.12
-import QtQuick.Controls 2.12
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import QtQuick.Controls.Material
+import com.nxp.appinfo 1.0
+import com.nxp.theme 1.0
 
 ToolBar {
-    id: toolBarBack
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.top: colorBar.bottom
-    height: convertDoubleToInt(appWindow.height * 0.120)
-    background: Rectangle {
-        color: "white"
-    }
-    TabBar {
-        id: tabBar
-        width: convertDoubleToInt(appWindow.width * 1.00)
-        height: convertDoubleToInt(appWindow.height * 0.06)
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        currentIndex: 0
-        background: Rectangle {
-            color: "white"
-        }
-        TabButton {
-            id: rectLogo
-            width: convertDoubleToInt(appWindow.width)
-            height: tabBar.height * 0.7
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.horizontalCenter: parent.horizontalCenter
-            background: Rectangle {
-                color: "white"
-            }
-            Rectangle{
-                id:spacer
-                visible: true
-                width: 20
+    id: toolBar
+    implicitHeight: 80
 
+    Material.elevation: 0
+
+    background: Rectangle {
+        color: ThemeManager.surfaceColor()
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 1
+            color: ThemeManager.borderColor()
+        }
+    }
+
+    RowLayout {
+        anchors.fill: parent
+        anchors.leftMargin: 24
+        anchors.rightMargin: 24
+        spacing: 20
+
+        // Title
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 2
+
+            Label {
+                text: AppInfo.appTitle
+                font.pixelSize: 36
+                font.weight: Font.Bold
+                color: ThemeManager.textColor()
+                elide: Text.ElideRight
             }
-            Text {
-                id: textItem1
-                font.pointSize: convertDoubleToInt(appWindow.height * 0.040)
-                font.bold: true
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                color: "#20272D"
-                text: "GoPoint for i.MX Applications Processors"
-                font.family: "Nunito"
-                padding: convertDoubleToInt(appWindow.height * 0.020)
+
+            Label {
+                text: AppInfo.appSubtitle
+                font.pixelSize: 18
+                color: ThemeManager.textSecondaryColor()
+                elide: Text.ElideRight
+                opacity: 0.8
             }
         }
     }
-    Rectangle{
-        id: bottomLine
-        color: "#D9D9D9"
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        width: appWindow.width
-        height: convertDoubleToInt(appWindow.height * 0.0026)
-    }
+
 }

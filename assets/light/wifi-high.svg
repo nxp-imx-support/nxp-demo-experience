@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- High signal - 3 bars - Green -->
+<svg fill="#000000" width="24px" height="24px" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dot at bottom -->
+  <circle cx="17" cy="28" r="2"/>
+  <!-- Inner arc -->
+  <path d="M 12 22 Q 17 18, 22 22" stroke="#000000" stroke-width="2" fill="none"/>
+  <!-- Middle arc -->
+  <path d="M 8 16 Q 17 10, 26 16" stroke="#000000" stroke-width="2" fill="none"/>
+  <!-- Outer arc -->
+  <path d="M 4 10 Q 17 2, 30 10" stroke="#000000" stroke-width="2" fill="none"/>
+</svg>

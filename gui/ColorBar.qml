@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2021, 2024 NXP
+** Copyright 2021, 2026 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -50,22 +50,15 @@
 **
 ****************************************************************************/
 
-import QtQuick 2.12
+import QtQuick
+import com.nxp.theme 1.0
 
-Item {
-    Rectangle{
-        id: stripe1
-        anchors.top: parent.top
-        anchors.left: parent.left
-        width: convertDoubleToInt(appWindow.width)
-        height: convertDoubleToInt(appWindow.height * 0.010)
-        gradient: Gradient {
-            orientation: Gradient.Horizontal
-            GradientStop { position: 0.1; color: "#F9B500" }
-            GradientStop { position: 0.45; color: "#69CA00" }
-            GradientStop { position: 0.55; color: "#69CA00" }
-            GradientStop { position: 0.9; color: "#0EAFE0" }
-            GradientStop { position: 1.0; color: "#0EAFE0" }
-        }
+Rectangle {
+    height: 4
+    gradient: Gradient {
+        orientation: Gradient.Horizontal
+        GradientStop { position: 0.0; color: ThemeManager.colorBarCyan }
+        GradientStop { position: 0.5; color: ThemeManager.accentPurple }
+        GradientStop { position: 1.0; color: ThemeManager.accentPink }
     }
 }

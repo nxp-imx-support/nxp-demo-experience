@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2019, 2021 NXP
+** Copyright 2026 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -51,9 +51,9 @@
 ****************************************************************************/
 
 
-import QtQuick 2.12
-import QtQuick.Controls 2.12
-import QtQuick.Layouts 1.12
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 Button {
         property alias buttonContent: buttonContentId.text

@@ -1,6 +1,6 @@
 /****************************************************************************
 **
-** Copyright 2019, 2021-2022, 2024 NXP
+** Copyright 2019, 2021-2022, 2026 NXP
 **
 ** SPDX-License-Identifier: BSD-3-Clause
 **
@@ -73,16 +73,14 @@ DemoModel::DemoModel(QObject *parent)
 
 void DemoModel::remove()
 {
-    int a = rowCount();
-    if (rowCount() <= 0)
+    int count = rowCount();
+    if (count <= 0)
         return;
 
-    for (int i = 0; i < a; i++){
-        emit beginRemoveRows(QModelIndex(), 0, 0);
-        m_demos.removeAt(0);
-        emit endRemoveRows();
-        emit countChanged(m_demos.count());
-    }
+    beginRemoveRows(QModelIndex(), 0, count - 1);
+    m_demos.clear();
+    endRemoveRows();
+    emit countChanged(0);
 }
 
 void DemoModel::addDemo(const Demo &demo)
@@ -128,6 +126,8 @@ QVariant DemoModel::data(const QModelIndex & index, int role) const
         return demo.compatible();
     else if (role == DescriptionRole)
         return demo.description();
+    else if (role == IdRole)
+        return demo.id();
     return QVariant();
 }
 
@@ -143,5 +143,6 @@ QHash<int, QByteArray> DemoModel::roleNames() const
     roles[ScreenshotRole] = "screenshot";
     roles[CompatibleRole] = "compatible";
     roles[DescriptionRole] = "description";
+    roles[IdRole] = "id";
     return roles;
 }

@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2019-2021 NXP
+** Copyright 2019-2026 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -50,85 +50,71 @@
 **
 ****************************************************************************/
 
-import QtQuick 2.12
-import QtQuick.Controls 2.12
-import QtQuick.Layouts 1.12
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Controls.Material
 
-Rectangle {
-    id:homeBkgnd
-    anchors.bottom: parent.bottom
-    anchors.top: parent.top
-    anchors.left: parent.left
-    width: convertDoubleToInt(appWindow.width)
+Page {
+    id: demoPage
+    padding: 0
 
+    // Drawer for navigation
     Drawer {
         id: drawer
-        width: convertDoubleToInt(appWindow.width * 0.30)
+        width: appWindow.drawerWidth
+        height: parent.height
+
         LeftMenu {
-            id: leftMenu
+            anchors.fill: parent
+
+            onWifiSettingsRequested: wifiDialog.open()
+            onAboutRequested: aboutDialog.open()
         }
     }
 
-    Rectangle {
-        id: rectList
-        color: "white"
-        width: convertDoubleToInt(appWindow.height * 0.08)
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.leftMargin: convertDoubleToInt(appWindow.width * 0.0139)
-        anchors.left: parent.left
+    // WiFi Settings Dialog
+    WiFiSettings {
+        id: wifiDialog
+        parent: Overlay.overlay
+    }
 
-        ToolButton {
-            id: button1
-            height: convertDoubleToInt(appWindow.height * 0.08)
-            anchors.left: parent.left
-            anchors.right: parent.right
-            Rectangle {
-                id: rect1
-                height: convertDoubleToInt(appWindow.height * 0.08)
-                width: convertDoubleToInt(appWindow.height * 0.08)
+    // About Dialog
+    AboutDialog {
+        id: aboutDialog
+        parent: Overlay.overlay
+    }
 
-                Image {
-                    id: imageIcon1
-                    anchors.fill: parent
-                    source: "../assets/bars-solid.svg"
-                    visible: true
-                    fillMode: Image.PreserveAspectFit
-                    antialiasing: true
+    RowLayout {
+        anchors.fill: parent
+        spacing: 0
+
+        // Demo grid
+        DemoGrid {
+            id: demoGrid
+            Layout.fillHeight: true
+            Layout.preferredWidth: parent.width * 0.4
+            Layout.minimumWidth: 300
+
+            onMenuButtonClicked: drawer.open()
+
+            // Launch the demo immediately on double-click
+            onDemoDoubleClicked: function(executable) {
+                if (processManager && executable !== "") {
+                    processManager.demoButtonClick(executable)
                 }
             }
-
-            onClicked:
-                function f() {
-                    var cords = homeBkgnd.mapToItem(null, 0, 0)
-                    drawer.topMargin = cords.y;
-                    drawer.height = homeBkgnd.height;
-                    drawer.open();
-                }
         }
-    }
 
-    DemoGrid {
-        id: demolistmain
-        width: convertDoubleToInt(appWindow.width * 0.6)
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.left: rectList.right
-        transform: Translate {
-            x: drawer.position * demolistmain.width * 0.38
-        }
-    }
+        // Demo details
+        DemoDetails {
+            id: demoDetails
+            Layout.fillHeight: true
+            Layout.fillWidth: true
 
-    DemoDetails {
-        id: demodetailsmain
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.left: demolistmain.right
-        anchors.right: homeBkgnd.right
-        currentSel: demolistmain.currentSel
-        demos: demoqmlmodule.listDemos
-        transform: Translate {
-            x: drawer.position * demolistmain.width * 0.33
+            currentSel: demoGrid.currentSel
+            demoModel: demoqmlmodule.filteredDemosModel
+
         }
     }
 }

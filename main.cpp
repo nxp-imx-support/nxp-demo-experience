@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2019-2022 NXP
+** Copyright 2019-2022, 2026 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -50,89 +50,149 @@
 **
 ****************************************************************************/
 
+/**
+ * @file main.cpp
+ * @brief Application entry point for GoPoint for i.MX Applications Processors.
+ *
+ * Selects the run mode at startup:
+ *  - If no Wayland output is detected, the ncurses TUI is launched
+ *    (see startTui()).
+ *  - CLI mode: `gopoint run <id> [args...]` looks up the demo id in the
+ *    DemoPage command list and executes the associated executable string
+ *    (field index 3); `gopoint tui` forces the TUI.
+ *  - Otherwise the Qt Quick GUI is started: QML types and singletons are
+ *    registered (DemoQmlModule, ThemeManager, AppInfo) and the DemoManager
+ *    and WiFiManager are exposed to QML as context properties.
+ */
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-#include <QQmlEngine>
-#include "engine/DemoPage.h"
-#include <sys/utsname.h>
-#include "engine/DemoManager.h"
 #include <QQmlContext>
 #include <QScreen>
-#include <iostream>
-#include <string>
 #include <QStringList>
 #include <QMap>
+#include <QProcess>
+#include <QString>
+#include <iostream>
+#include <string>
+#include <sys/utsname.h>
+#include "engine/DemoManager.h"
+#include "engine/DemoPage.h"
+#include "engine/WiFiManager.h"
+#include "engine/SettingsManager.h"
 #include "tui/TUIWindow.h"
 
+/**
+ * @brief Program entry point; dispatches to TUI, CLI, or GUI mode.
+ * @param argc Argument count.
+ * @param argv Argument vector.
+ * @return Process exit status.
+ */
 int main(int argc, char *argv[])
 {
-    int mode = system("wayland-info | grep -m 1 \"wl_output\" -q");
-    if(mode != 0){
+#ifdef ENABLE_VIRTUAL_KEYBOARD
+    qputenv("QT_IM_MODULE", "qtvirtualkeyboard");
+#endif
+
+    QProcess waylandInfo;
+    waylandInfo.setProgram("wayland-info");
+    waylandInfo.start();
+    waylandInfo.waitForFinished();
+    const bool waylandOutputPresent =
+        (waylandInfo.exitStatus() == QProcess::NormalExit) &&
+        (waylandInfo.exitCode() == 0) &&
+        QString::fromLocal8Bit(waylandInfo.readAllStandardOutput()).contains("wl_output");
+    if (!waylandOutputPresent) {
         int ret = startTui();
         return ret;
     }
     if (argc > 1) {
         std::string arg_string = argv[1];
         if (arg_string.compare("run") == 0){
+            if (argc < 3) {
+                std::cout << "Usage: gopoint run <demo-id>\n";
+                return 1;
+            }
             DemoPage* demoPage = new DemoPage();
-            if(!demoPage->commandList.contains(argv[2])){
-                std::cout << "Avaliable CLI demos: ";
-                QStringList demos = demoPage->commandList.keys();
+            QMap<QString, QStringList> commandList = demoPage->getCommandList();
+
+            if(argc < 3){
+                std::cerr << "Usage: gopoint run <demo-id> [args...]" << '\n';
+                delete demoPage;
+                return 1;
+            }
+
+            if(!commandList.contains(argv[2])){
+                std::cout << "Available CLI demos: ";
+                QStringList demos = commandList.keys();
                 for (int i = 0; i < demos.count(); i++){
                     std::cout << demos.at(i).toLocal8Bit().toStdString() << " ";
                 }
                 std::cout << '\n';
+                delete demoPage;
                 return 0;
             }
-            QString command = demoPage->commandList.value(argv[2])[3];
-            for(int i = 3; i < argc; i++){
-                command.append(" ");
-                command.append(argv[i]);
+            QString commandStr = commandList.value(argv[2])[3];
+            QStringList args = QProcess::splitCommand(commandStr);
+            if(args.isEmpty()){
+                std::cerr << "Error: empty command for demo '" << argv[2] << "'" << '\n';
+                delete demoPage;
+                return 1;
             }
-            system(command.toLocal8Bit().constData());
-            return 0;
+            QString program = args.takeFirst();
+            for(int i = 3; i < argc; i++){
+                args << QString::fromLocal8Bit(argv[i]);
+            }
+            QProcess proc;
+            proc.setProgram(program);
+            proc.setArguments(args);
+            proc.setProcessChannelMode(QProcess::ForwardedChannels);
+            proc.start();
+            proc.waitForFinished(-1);
+            int result = proc.exitCode();
+            delete demoPage;
+            return result;
         }
         else if (arg_string.compare("tui") == 0) {
             int ret = startTui();
             return ret;
         }
     }
-    QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
 
     QGuiApplication app(argc, argv);
 
+    app.setApplicationName("GoPoint");
+    app.setApplicationDisplayName("GoPoint for i.MX Applications Processors");
+    app.setApplicationVersion(APP_VERSION);
+    app.setOrganizationName("NXP");
+    app.setOrganizationDomain("nxp.com");
+
     qmlRegisterType<DemoPage>("com.nxp.demopage", 1, 0, "DemoQmlModule");
+    qmlRegisterSingletonType(QUrl("qrc:/gui/ThemeManager.qml"), "com.nxp.theme", 1, 0, "ThemeManager");
+    qmlRegisterSingletonType(QUrl("qrc:/gui/AppInfo.qml"), "com.nxp.appinfo", 1, 0, "AppInfo");
 
     QQmlApplicationEngine engine;
+
+    DemoManager pm;
+    WiFiManager wifiManager;
+    SettingsManager settingsManager;
+
+    engine.rootContext()->setContextProperty("processManager", &pm);
+    engine.rootContext()->setContextProperty("wifiManager", &wifiManager);
+    engine.rootContext()->setContextProperty("settingsManager", &settingsManager);
+
+
     const QUrl url(QStringLiteral("qrc:/main.qml"));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
-                     &app, [url](QObject *obj, const QUrl &objUrl) {
+                    &app, [url](QObject *obj, const QUrl &objUrl) {
         if (!obj && url == objUrl)
             QCoreApplication::exit(-1);
     }, Qt::QueuedConnection);
-    QScreen *screen = app.primaryScreen();
-    if (screen->geometry().width() < screen->geometry().height()){
-        // Portrait orientation
-        engine.rootContext()->setContextProperty("swidth", int(screen->geometry().width()));
-        engine.rootContext()->setContextProperty("sheight", int(screen->geometry().width()/1.77)); //1.77 is 16:9 aspect ratio
-    } else {
-        // Landscape orientation
-        if (screen->geometry().width() < 1280 || screen->geometry().height() < 720){
-            engine.rootContext()->setContextProperty("swidth", screen->geometry().width() - 6); //Discount 6 pixels for xwayland borders
-            engine.rootContext()->setContextProperty("sheight", screen->geometry().height() - 65); //Discount 65 pixels for xwayland header and borders
-        }else{
-            engine.rootContext()->setContextProperty("swidth", int(screen->geometry().width()/1.5));
-            engine.rootContext()->setContextProperty("sheight", int(screen->geometry().height()/1.5));
-        }
-    }
-    DemoManager pm;
-    engine.rootContext()->setContextProperty("processManager", &pm);
+
     engine.load(url);
+
     struct utsname* buff = (struct utsname*)malloc(sizeof (struct utsname));
-
-
-
     uname(buff);
     free(buff);
+
     return app.exec();
 }

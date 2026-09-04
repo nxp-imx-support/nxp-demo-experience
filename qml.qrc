@@ -1,16 +1,71 @@
 <RCC>
     <qresource prefix="/">
-        <file>gui/ColorBar.qml</file>
-        <file>gui/DefaultButton.qml</file>
-        <file>gui/DemoDetails.qml</file>
-        <file>gui/DemoGrid.qml</file>
+        <file>main.qml</file>
         <file>gui/DemoPage.qml</file>
+        <file>gui/DemoGrid.qml</file>
+        <file>gui/DemoDetails.qml</file>
         <file>gui/LeftMenu.qml</file>
         <file>gui/MainMenu.qml</file>
-        <file>main.qml</file>
+        <file>gui/MenuSection.qml</file>
+        <file>gui/WiFiSettings.qml</file>
+        <file>gui/AboutDialog.qml</file>
+        <file>gui/ThemeManager.qml</file>
+        <file>gui/AppInfo.qml</file>
+        <file>gui/ZeroStateView.qml</file>
+        <file>gui/DefaultButton.qml</file>
+        <file>gui/ColorBar.qml</file>
+
+        <!-- Root level icons (legacy with hyphens) -->
         <file>assets/bars-solid.svg</file>
         <file>assets/chevron-left-solid.svg</file>
+        <file>assets/chevron-right-solid.svg</file>
         <file>assets/cube-solid.svg</file>
         <file>assets/plus-solid.svg</file>
+        <file>assets/doc-icon.svg</file>
+        <file>assets/web-icon.svg</file>
+        <file>assets/nxp-logo.svg</file>
+        <file>assets/refresh-icon.svg</file>
+        <file>assets/lock-icon.svg</file>
+        <file>assets/theme-icon.svg</file>
+
+        <!-- Theme-specific icons (light) -->
+        <file>assets/light/search.svg</file>
+        <file>assets/light/wifi.svg</file>
+        <file>assets/light/theme.svg</file>
+        <file>assets/light/info.svg</file>
+        <file>assets/light/help.svg</file>
+        <file>assets/light/exit.svg</file>
+        <file>assets/light/refresh.svg</file>
+        <file>assets/light/lock.svg</file>
+        <file>assets/light/web.svg</file>
+        <file>assets/light/doc.svg</file>
+        <file>assets/light/nxp-logo.svg</file>
+        <file>assets/light/chevron-right.svg</file>
+        <file>assets/light/ml-icon.svg</file>
+
+
+        <!-- Theme-specific icons (dark) -->
+        <file>assets/dark/search.svg</file>
+        <file>assets/dark/wifi.svg</file>
+        <file>assets/dark/theme.svg</file>
+        <file>assets/dark/info.svg</file>
+        <file>assets/dark/help.svg</file>
+        <file>assets/dark/exit.svg</file>
+        <file>assets/dark/refresh.svg</file>
+        <file>assets/dark/lock.svg</file>
+        <file>assets/dark/web.svg</file>
+        <file>assets/dark/doc.svg</file>
+        <file>assets/dark/nxp-logo.svg</file>
+        <file>assets/dark/chevron-right.svg</file>
+        <file>assets/dark/ml-icon.svg</file>
+
+
+        <!-- WiFi Signal Icons -->
+        <file>assets/light/wifi-low.svg</file>
+        <file>assets/light/wifi-medium.svg</file>
+        <file>assets/light/wifi-high.svg</file>
+        <file>assets/dark/wifi-low.svg</file>
+        <file>assets/dark/wifi-medium.svg</file>
+        <file>assets/dark/wifi-high.svg</file>
     </qresource>
 </RCC>

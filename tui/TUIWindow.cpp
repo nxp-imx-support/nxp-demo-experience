@@ -1,6 +1,6 @@
 /****************************************************************************
 **
-** Copyright 2022-2024 NXP
+** Copyright 2022-2026 NXP
 **
 ** SPDX-License-Identifier: BSD-3-Clause
 **
@@ -11,7 +11,9 @@
 #include <panel.h>
 #include "TUIWindow.h"
 #include <stdlib.h>
+#include <QProcess>
 #include "engine/DemoPage.h"
+#include "engine/Demo.h"
 
 int startTui(void){
     WINDOW *menu_win;
@@ -42,14 +44,16 @@ int startTui(void){
 
     //Get demo names
     DemoPage* demoPage = new DemoPage();
+    QList<Demo> demosList = demoPage->demosModel()->demoData();
     std::vector<std::string> demo_names;
     int maxLen = -1;
-    for (int i = 0; i < demoPage->demosList.size(); i++) {
-        int len = demoPage->demosList.at(i).toStringList().at(0).toStdString().length();
+
+    for (int i = 0; i < demosList.size(); i++) {
+        int len = demosList.at(i).name().toStdString().length();
         if (len > maxLen){
             maxLen = len;
         }
-        demo_names.push_back(demoPage->demosList.at(i).toStringList().at(0).toStdString());
+        demo_names.push_back(demosList.at(i).name().toStdString());
     }
 
     if (maxLen < 20) {
@@ -90,6 +94,7 @@ int startTui(void){
         clear();
         refresh();
         endwin();
+        delete demoPage;
         return 0;
     }
 
@@ -108,19 +113,36 @@ int startTui(void){
 
     int totalPage = (int)(std::ceil((float)demo_names.size()/(float)pageSize));
     mvwprintw(menu_win, LINES-3, (maxLen-8)/2, "%s", (" Page " + std::to_string(curPage) + " of " + std::to_string(totalPage) + " ").c_str());
+    // Named key codes for the TUI input loop (values match ncurses / ASCII).
+    constexpr int kKeyQuitLower = 'q';  // 113
+    constexpr int kKeyQuitUpper = 'Q';  // 81
+    constexpr int kKeyHelpLower = 'h';  // 104
+    constexpr int kKeyHelpUpper = 'H';  // 72
     do {
-        if (ch == 113 || ch == 81 || ch == KEY_RESIZE){
+        if (ch == kKeyQuitLower || ch == kKeyQuitUpper || ch == KEY_RESIZE){
             break;
         } else if (ch == 10) {
             def_prog_mode();
             endwin();
             printf("\n");
-            printf("%s", ("Starting " + demoPage->demosList.at(curDemo).toStringList().at(0).toStdString() + "!\n").c_str());
+            printf("%s", ("Starting " + demosList.at(curDemo).name().toStdString() + "!\n").c_str());
             printf("Quit the demo (Ctrl-C) to get back to demo select.\n\n");
-            system(demoPage->demosList.at(curDemo).toStringList().at(3).toStdString().c_str());
+            int result = -1;
+            QStringList args = QProcess::splitCommand(demosList.at(curDemo).executable());
+            if (!args.isEmpty()) {
+                QString program = args.takeFirst();
+                QProcess demoProc;
+                demoProc.setProgram(program);
+                demoProc.setArguments(args);
+                demoProc.setProcessChannelMode(QProcess::ForwardedChannels);
+                demoProc.start();
+                demoProc.waitForFinished(-1);
+                result = demoProc.exitCode();
+            }
+            (void)result; // Suppress unused warning
             reset_prog_mode();
             refresh();
-        } else if (ch == 259) {
+        } else if (ch == KEY_UP) {
             if (selectDemo - 1 >= 0){
                 wmove(menu_win, 2+(selectDemo%(LINES-6)), 2);
                 wchgat(menu_win, maxLen +2, A_NORMAL, 2, NULL);
@@ -128,7 +150,7 @@ int startTui(void){
                 wmove(menu_win, 2+(selectDemo%(LINES-6)), 2);
                 wchgat(menu_win, maxLen + 2, A_STANDOUT, 2, NULL);
             }
-        } else if (ch == 258) {
+        } else if (ch == KEY_DOWN) {
             if(selectDemo + 1 < (int)demo_names.size()){
                 wmove(menu_win, 2+(selectDemo%(LINES-6)), 2);
                 wchgat(menu_win, maxLen + 2, A_NORMAL, 2, NULL);
@@ -136,7 +158,7 @@ int startTui(void){
                 wmove(menu_win, 2+(selectDemo%(LINES-6)), 2);
                 wchgat(menu_win, maxLen + 2 , A_STANDOUT, 2, NULL);
             }
-        } else if (ch == 104 || ch == 72) {
+        } else if (ch == kKeyHelpLower || ch == kKeyHelpUpper) {
             show_panel(helpPanel);
             update_panels();
             doupdate();
@@ -146,10 +168,10 @@ int startTui(void){
         if (curDemo != selectDemo) {
             werase(sub_win);
             box(sub_win, 0, 0);
-            mvwprintw(sub_win, 2, 2, "%s", demoPage->demosList.at(selectDemo).toStringList().at(0).toStdString().c_str());
+            mvwprintw(sub_win, 2, 2, "%s", demosList.at(selectDemo).name().toStdString().c_str());
             mvwprintw(sub_win, LINES-5, 2, "Press Enter to launch");
             mvwprintw(sub_win, LINES-3, COLS-maxLen-20, " H - Help ");
-            std::string des = demoPage->demosList.at(selectDemo).toStringList().at(8).toStdString();
+            std::string des = demosList.at(selectDemo).description().toStdString();
             std::string line = "";
             std::string next = "";
             int progress = 0;
@@ -217,9 +239,9 @@ int startTui(void){
     clear();
     refresh();
     endwin();
+    delete demoPage;
     if (ch == KEY_RESIZE) {
         printf("Resize detected. Please relaunch the application.\n");
     }
     return 0;
 }
-

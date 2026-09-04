@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2021,2024 NXP
+** Copyright 2021, 2026 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -49,115 +49,408 @@
 ** $QT_END_LICENSE$
 **
 ****************************************************************************/
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Controls.Material
+import com.nxp.theme 1.0
 
-import QtQuick 2.12
-import Qt5Compat.GraphicalEffects
-import QtQuick.Controls 2.12
+Pane {
+    id: root
 
-Rectangle{
-    id: rectList1
-    anchors.left: parent.left
-    width: convertDoubleToInt(appWindow.width * 0.6);
-    property alias gridDemos: gridDemos
-    property alias rectList1: rectList1
-    property real update: updateGridView()
-    property int currentSel: gridDemos.currentIndex
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    anchors.horizontalCenter: parent.horizontalCente
+    property int currentSel: -1
+    signal menuButtonClicked()
+    signal demoDoubleClicked(string executable)
 
-    function updateGridView(){
-        gridDemos.model = demoqmlmodule.listDemos;
-        return 1;
+    // Convert a stored image path into a URL usable by Image.source.
+    function toImageUrl(path) {
+        if (!path || path === "")
+            return ""
+        return path.startsWith("/") ? "file://" + path : path
     }
 
-    Rectangle {
-        width: convertDoubleToInt(appWindow.width * 0.1875 * 3)
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
+    Connections {
+        target: demoqmlmodule.filteredDemosModel
+        function onCountChanged() {
+            root.currentSel = -1
+            gridView.currentIndex = -1
+        }
+    }
 
-    GridView {
-        id: gridDemos
+    Material.elevation: 1
+    Material.background: ThemeManager.surfaceColor()
+    padding: 16
+
+    ColumnLayout {
         anchors.fill: parent
-        cellWidth: convertDoubleToInt(appWindow.width * 0.1875);
-        cellHeight: convertDoubleToInt(appWindow.height * 0.2778);
-        focus: true
-        model: demoqmlmodule.listDemos ? demoqmlmodule.listDemos : ""
-        anchors.horizontalCenter: parent.horizontalCenter
-        clip: true
-        ScrollBar.vertical: ScrollBar{
-            active: true
+        spacing: 16
+
+        // Header with menu button and search
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
+
+            ToolButton {
+                icon.source: "../assets/bars-solid.svg"
+                icon.width: 24
+                icon.height: 24
+                icon.color: ThemeManager.iconColor()
+                onClicked: root.menuButtonClicked()
+
+                ToolTip.visible: hovered
+                ToolTip.text: "Menu"
+                ToolTip.delay: 500
+            }
+
+            Label {
+                text: "Demos"
+                font.pixelSize: 24
+                font.weight: Font.Bold
+                color: ThemeManager.textColor()
+            }
+
+            Item { Layout.fillWidth: true }
+
+            // Search field
+            TextField {
+                id: searchField
+                Layout.preferredWidth: 250
+                placeholderText: "Search demos..."
+                leftPadding: 40
+                color: ThemeManager.textColor()
+                visible: false
+
+                // One-way binding from model; user edits go back via onTextEdited only
+                onTextEdited: {
+                    demoqmlmodule.filteredDemosModel.searchText = text
+                }
+                Binding {
+                    target: searchField
+                    property: "text"
+                    value: demoqmlmodule.filteredDemosModel.searchText
+                    when: !searchField.activeFocus
+                }
+
+                background: Rectangle {
+                    color: ThemeManager.theme === Material.Dark ? ThemeManager.darkCard : Material.color(Material.Grey, Material.Shade100)
+                    radius: 20
+                    border.color: searchField.activeFocus ? ThemeManager.accentBlue : ThemeManager.borderColor()
+                    border.width: searchField.activeFocus ? 2 : 1
+
+                    Behavior on border.color {
+                        ColorAnimation { duration: 150 }
+                    }
+
+                    Image {
+                        source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/search.svg" : "qrc:/assets/light/search.svg"
+                        width: 20
+                        height: 20
+                        anchors.left: parent.left
+                        anchors.leftMargin: 12
+                        anchors.verticalCenter: parent.verticalCenter
+                        opacity: 0.6
+                    }
+
+                    // Clear button
+                    ToolButton {
+                        anchors.right: parent.right
+                        anchors.rightMargin: 4
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: searchField.text !== ""
+                        width: 32
+                        height: 32
+
+                        contentItem: Label {
+                            text: "✕"
+                            color: ThemeManager.textSecondaryColor()
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+
+                        onClicked: searchField.text = ""
+                    }
+                }
+            }
         }
 
-        highlight: Rectangle {
-            width: convertDoubleToInt(appWindow.width * 0.1406);
-            height: convertDoubleToInt(appWindow.height * 0.25);
-            color: "#f6f7f8"
-        }
+        // Active filters display
+        Flow {
+            Layout.fillWidth: true
+            spacing: 8
+            visible: searchField.text !== "" ||
+                    (demoqmlmodule.firstMenuItem !== "" && demoqmlmodule.firstMenuItem !== ThemeManager.navBack && demoqmlmodule.firstMenuItem !== ThemeManager.navAllDemos) ||
+                    (demoqmlmodule.secondMenuItem !== "" && demoqmlmodule.secondMenuItem !== ThemeManager.navBack && demoqmlmodule.secondMenuItem !== ThemeManager.navAllDemos)
 
-        delegate: Item {
-            width: convertDoubleToInt(appWindow.width * 0.1875);
-            height: convertDoubleToInt(appWindow.height * 0.2778);
+            Label {
+                text: "Active filters:"
+                font.pixelSize: 12
+                color: ThemeManager.textSecondaryColor()
+            }
 
-            Item {
-                id: imageItem
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: parent.top
-                height: convertDoubleToInt(appWindow.height * 0.2222);
+            // Search filter chip
+            Rectangle {
+                visible: searchField.text !== ""
+                height: 28
+                width: searchChipLabel.implicitWidth + clearSearchBtn.width + 16
+                radius: 14
+                color: ThemeManager.theme === Material.Dark ? ThemeManager.darkCard : Material.color(Material.Blue, Material.Shade50)
+                border.color: ThemeManager.accentBlue
+                border.width: 1
 
-                Image {
-                    id: myIcon
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.verticalCenter: parent.verticalCenter
-                    source: modelData[6] ? "file:" + modelData[6]
-                                         : modelData[5] ? "file:" + modelData[5]
-                                         : "file:/opt/gopoint-apps/icon/cube-solid.svg"
-                    width: convertDoubleToInt(appWindow.width * 0.12);
-                    fillMode: Image.PreserveAspectFit
-                    Component.onCompleted:{
-                        var str = myIcon.source.toString();
-                        if (str.endsWith(".svg")){
-                            colorOverlay.color = "#7bb1db";
-                            myIcon.width = convertDoubleToInt(appWindow.width * 0.09);
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 4
+                    spacing: 4
+
+                    Label {
+                        id: searchChipLabel
+                        text: "Search: " + searchField.text
+                        font.pixelSize: 11
+                        color: ThemeManager.textColor()
+                        Layout.leftMargin: 8
+                    }
+
+                    ToolButton {
+                        id: clearSearchBtn
+                        Layout.preferredWidth: 20
+                        Layout.preferredHeight: 20
+
+                        contentItem: Label {
+                            text: "✕"
+                            font.pixelSize: 10
+                            color: ThemeManager.textSecondaryColor()
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+
+                        onClicked: searchField.text = ""
+                    }
+                }
+            }
+
+            // Category filter chip
+            Rectangle {
+                visible: demoqmlmodule.firstMenuItem !== "" &&
+                        demoqmlmodule.firstMenuItem !== ThemeManager.navBack &&
+                        demoqmlmodule.firstMenuItem !== ThemeManager.navAllDemos
+                height: 28
+                width: categoryChipLabel.implicitWidth + clearCatBtn.width + 16
+                radius: 14
+                color: ThemeManager.theme === Material.Dark ? ThemeManager.darkCard : Material.color(Material.Purple, Material.Shade50)
+                border.color: ThemeManager.accentPurple
+                border.width: 1
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 4
+                    spacing: 4
+
+                    Label {
+                        id: categoryChipLabel
+                        text: "Category: " + demoqmlmodule.firstMenuItem
+                        font.pixelSize: 11
+                        color: ThemeManager.textColor()
+                        Layout.leftMargin: 8
+                    }
+
+                    ToolButton {
+                        id: clearCatBtn
+                        Layout.preferredWidth: 20
+                        Layout.preferredHeight: 20
+
+                        contentItem: Label {
+                            text: "✕"
+                            font.pixelSize: 10
+                            color: ThemeManager.textSecondaryColor()
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+
+                        onClicked: {
+                            demoqmlmodule.firstMenuItem = ""
+                            demoqmlmodule.secondMenuItem = ""
                         }
                     }
                 }
-                ColorOverlay{
-                    // Icon color
-                    id: colorOverlay
-                    anchors.fill: myIcon
-                    source: myIcon
-                    smooth: true
-                    antialiasing: true
-                }
             }
 
-            Item {
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: imageItem.bottom
-                height: convertDoubleToInt(appWindow.height * 0.0556);
+            // Clear all button
+            Button {
+                text: "Clear all"
+                flat: true
+                font.pixelSize: 11
+                height: 28
 
-                Text {
-
-                    text: modelData[0]
-                    font.pointSize: convertDoubleToInt(appWindow.width * 0.012)
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: parent.top
-                    wrapMode: Text.WrapAnywhere
-                    elide: Text.ElideRight
-                    clip: truncated
-                }
-            }
-
-            MouseArea {
-                anchors.fill: parent
                 onClicked: {
-                    parent.GridView.view.currentIndex = index
-                    demodetailsmain.updateDetails();
+                    searchField.text = ""
+                    demoqmlmodule.firstMenuItem = ""
+                    demoqmlmodule.secondMenuItem = ""
+                }
+            }
+        }
+
+        // Results count
+        Label {
+            text: demoqmlmodule.filteredDemosModel.count + " demo" +
+                  (demoqmlmodule.filteredDemosModel.count !== 1 ? "s" : "")
+            font.pixelSize: 13
+            color: ThemeManager.textSecondaryColor()
+        }
+
+        ScrollView {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+
+            GridView {
+                id: gridView
+                cellWidth: width / Math.max(1, Math.floor(width / 180))
+                cellHeight: cellWidth * 1.3
+
+                // Use the FILTERED model!
+                model: demoqmlmodule.filteredDemosModel
+
+                // Empty state
+                Label {
+                    anchors.centerIn: parent
+                    visible: gridView.count === 0
+                    text: {
+                        if (searchField.text !== "") {
+                            return "No demos found for \"" + searchField.text + "\""
+                        } else if (demoqmlmodule.firstMenuItem !== "" &&
+                                  demoqmlmodule.firstMenuItem !== ThemeManager.navBack &&
+                                  demoqmlmodule.firstMenuItem !== ThemeManager.navAllDemos) {
+                            return "No demos in this category"
+                        }
+                        return "No demos available"
+                    }
+                    font.pixelSize: 16
+                    color: ThemeManager.textSecondaryColor()
+                    wrapMode: Text.WordWrap
+                    horizontalAlignment: Text.AlignHCenter
+                    width: parent.width * 0.8
+                }
+
+                delegate: ItemDelegate {
+                    width: gridView.cellWidth - 12
+                    height: gridView.cellHeight - 12
+
+                    Material.elevation: hovered ? 4 : 2
+
+                    Behavior on Material.elevation {
+                        NumberAnimation { duration: 200 }
+                    }
+
+                    background: Rectangle {
+                        color: GridView.isCurrentItem ?
+                            (ThemeManager.theme === Material.Dark ? ThemeManager.darkCard : Material.color(Material.Blue, Material.Shade50)) :
+                            (ThemeManager.theme === Material.Dark ? ThemeManager.darkSurface : "white")
+                        radius: 8
+                        border.color: ThemeManager.borderColor()
+                        border.width: 1
+
+                        Behavior on color {
+                            ColorAnimation { duration: 150 }
+                        }
+                    }
+
+                    contentItem: ColumnLayout {
+                        spacing: 8
+
+                        Image {
+                            id: gridImage
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: width * 0.75
+                            Layout.margins: 8
+                            property int themeState: ThemeManager.theme
+                            property var candidates: {
+                                var list = []
+                                if (model.screenshot && model.screenshot !== "")
+                                    list.push(model.screenshot)
+                                if (model.icon && model.icon !== "") {
+                                    var themed = ThemeManager.themedDemoIconUrl(model.icon)
+                                    list.push(themed !== "" ? themed : model.icon)
+                                }
+                                return list
+                            }
+
+                            property int candidateIndex: 0
+                            source: candidateIndex < candidates.length
+                                    ? root.toImageUrl(candidates[candidateIndex])
+                                    : ""
+                            fillMode: Image.PreserveAspectFit
+                            asynchronous: true
+                            cache: true
+
+                            property bool showingIcon: candidateIndex < candidates.length &&
+                                                       model.screenshot !== candidates[candidateIndex] &&
+                                                       candidates[candidateIndex].indexOf("qrc:/") !== 0
+
+
+                            // If the current candidate fails to load, advance to the next one
+                            onStatusChanged: {
+                                if (status === Image.Error &&
+                                    candidateIndex < candidates.length - 1) {
+                                    candidateIndex++
+                                }
+                            }
+
+                            // Light backing panel shown behind a monochrome icon so
+                            // the black silhouette is visible in dark mode.
+                            Rectangle {
+                                anchors.fill: parent
+                                color: "#F0F2F5"
+                                radius: 8
+                                visible: gridImage.status === Image.Ready && gridImage.showingIcon
+                                z: -1
+                            }
+
+                            Rectangle {
+                                anchors.fill: parent
+                                color: ThemeManager.theme === Material.Dark ? ThemeManager.darkCard : Material.color(Material.Grey, Material.Shade100)
+                                radius: 4
+                                visible: parent.status !== Image.Ready
+                                z: -1
+
+
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: 48
+                                    height: 48
+                                    source: "qrc:/assets/cube-solid.svg"
+                                    fillMode: Image.PreserveAspectFit
+                                    opacity: 0.4
+                                }
+                            }
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            Layout.margins: 8
+                            text: model.name || ""
+                            font.pixelSize: 13
+                            font.weight: Font.Medium
+                            elide: Text.ElideRight
+                            wrapMode: Text.WordWrap
+                            maximumLineCount: 2
+                            horizontalAlignment: Text.AlignHCenter
+                            color: ThemeManager.textColor()
+                        }
+                    }
+
+                    onClicked: {
+                        root.currentSel = index
+                        gridView.currentIndex = index
+                    }
+
+                    // Double-click selects the item and triggers demo launch
+                    onDoubleClicked: {
+                        root.currentSel = index
+                        gridView.currentIndex = index
+                        root.demoDoubleClicked(model.executable || "")
+                    }
                 }
             }
         }
     }
-  }
 }

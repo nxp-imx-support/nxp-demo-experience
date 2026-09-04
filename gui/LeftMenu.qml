@@ -4,6 +4,7 @@
 ** Contact: https://www.qt.io/licensing/
 **
 ** Copyright 2021-2026 NXP
+**
 ** This file is part of the examples of the Qt Toolkit.
 **
 ** $QT_BEGIN_LICENSE:BSD$
@@ -50,210 +51,433 @@
 ****************************************************************************/
 
 
-import QtQuick 2.12
-import QtQuick.Controls 2.12
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Controls.Material
+import com.nxp.theme 1.0
 
+Pane {
+    id: root
+    padding: 0
+    Material.elevation: 2
+    Material.background: ThemeManager.surfaceColor()
 
-Rectangle {
-    width: convertDoubleToInt(appWindow.width * 0.30)
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    id: listComponent
-    property bool listState: false
-    Rectangle {
-        id: menu
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: licWarn.top
-        SwipeView {
-            id: view
-            currentIndex: 0
-            anchors.fill: parent
-            clip: true
-            interactive: false
-            Item {
-                id: firstPage
-                ListView {
-                    id: firstMenuList
-                    model: demoqmlmodule.listFirstMenu
-                    anchors.fill: parent
-                    clip: true
-                    delegate: Component {
-                        Rectangle {
-                            height: convertDoubleToInt(0.097 * appWindow.height)
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            Rectangle {
-                                id: menuItemBox
-                                anchors.top: parent.top
-                                anchors.bottom: parent.bottom
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                color:"#f6f7f8"
-                                visible: false
-                            }
+    signal wifiSettingsRequested()
+    signal aboutRequested()
 
-                            Image {
-                                id: backIcon
-                                anchors.verticalCenter: parent.verticalCenter
-                                source: modelData == "Back" ? "../assets/chevron-left-solid.svg" : ""
-                                width: convertDoubleToInt(appWindow.width * 0.02)
-                                fillMode: Image.PreserveAspectFit
-                                x: convertDoubleToInt(appWindow.width * 0.01)
-                            }
+    ColumnLayout {
+        anchors.fill: parent
+        spacing: 0
 
-                            Text {
-                                text: modelData
-                                color: "Black"
-                                font.family: "Nunito"
-                                font.pointSize: convertDoubleToInt(appWindow.width * 0.02)
-                                anchors.verticalCenter: parent.verticalCenter
-                                anchors.left: parent.left
-                                anchors.leftMargin: convertDoubleToInt(appWindow.width * 0.042)
-                                horizontalAlignment: Text.AlignLeft
-                            }
+        // Header
+        Pane {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 60
+            Material.elevation: 2
 
-                            MouseArea {
-                                id: mouse
-                                anchors.fill: parent
-                                onClicked: {
-                                    demoqmlmodule.firstMenuItem = modelData;
-                                    demoqmlmodule.secondMenuItem = "";
-                                    demolistmain.updateGridView();
-                                    demodetailsmain.updateDetails();
-                                    if (modelData == "Back"){
-                                        drawer.close();
-                                    } else if (modelData == "All Demos"){
-                                        drawer.close();
-                                    }
-                                    else {
-                                        secondMenuList.model = demoqmlmodule.listSecondMenu;
-                                        view.currentIndex = 1;
-                                    }
-                                }
-
-                                hoverEnabled: true
-                                onEntered: {
-                                    menuItemBox.visible = true;
-                                }
-                                onExited: {
-                                    menuItemBox.visible = false;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            Item {
-                id: secondPage
-                ListView {
-                    id: secondMenuList
-                    model: demoqmlmodule.listSecondMenu
-                    anchors.fill: parent
-                    clip: true
-                    delegate: Component {
-                        Rectangle {
-                            height: convertDoubleToInt(0.097 * appWindow.height)
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            Rectangle {
-                                id: menuItemBox
-                                anchors.top: parent.top
-                                anchors.bottom: parent.bottom
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                color:"#f6f7f8"
-                                visible: false
-                            }
-
-                            Image {
-                                id: backIcon
-                                anchors.verticalCenter: parent.verticalCenter
-                                source: modelData == "Back" ? "../assets/chevron-left-solid.svg" : ""
-                                width: convertDoubleToInt(appWindow.width * 0.02)
-                                fillMode: Image.PreserveAspectFit
-                                x: convertDoubleToInt(appWindow.width * 0.01)
-                            }
-
-                            Text {
-                                text: modelData
-                                color: "Black"
-                                font.family: "Nunito"
-                                font.pointSize: convertDoubleToInt(appWindow.width * 0.02)
-                                anchors.verticalCenter: parent.verticalCenter
-                                anchors.left: parent.left
-                                anchors.leftMargin: convertDoubleToInt(appWindow.width * 0.042)
-                                horizontalAlignment: Text.AlignLeft
-                            }
-
-                            MouseArea {
-                                id: mouse
-                                anchors.fill: parent
-                                onClicked: {
-                                    demoqmlmodule.secondMenuItem = modelData;
-                                    demolistmain.updateGridView();
-                                    demodetailsmain.updateDetails();
-                                    if (modelData == "Back"){
-                                        view.currentIndex = 0;
-                                    } else if (modelData == "All Demos"){
-                                        drawer.close();
-                                    }
-                                    else {
-                                        drawer.close();
-                                    }
-                                }
-
-                                hoverEnabled: true
-                                onEntered: {
-                                    menuItemBox.visible = true;
-                                }
-                                onExited: {
-                                    menuItemBox.visible = false;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    Rectangle{
-        id: quit
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: licWarn.top
-        height: 50
-        Button {
-            id: quitButton
-            anchors.fill: parent
-            contentItem: Text {
-                anchors.fill: parent
-                text: " Quit"
-                color: "Black"
-                font.family: "Nunito"
-                font.pointSize: convertDoubleToInt(appWindow.width * 0.02)
-            }
-            onClicked: {
-                Qt.callLater(Qt.quit)
-            }
             background: Rectangle {
-                id:rec
+                color: ThemeManager.theme === Material.Dark ? ThemeManager.darkCard : Material.color(Material.Blue)
+
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0.0; color: ThemeManager.nxpOrange }
+                    GradientStop { position: 1.0; color: ThemeManager.nxpCyan }
+                }
+            }
+
+            RowLayout {
+                anchors.fill: parent
+
+                Image {
+                    Layout.preferredWidth: 32
+                    Layout.preferredHeight: 32
+                    source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/nxp-logo.svg" : "qrc:/assets/light/nxp-logo.svg"
+                    fillMode: Image.PreserveAspectFit
+                }
+
+                Label {
+                    text: "Menu"
+                    font.pixelSize: 18
+                    font.weight: Font.Bold
+                    color: ThemeManager.theme === Material.Dark ? Material.foreground : Material.backgroundColor
+                }
             }
         }
-    }
-    Rectangle{
-        id: licWarn
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        height: 50
-        Text {
-            anchors.fill: parent
-            text: " Version 4.17\n Copyright 2019-2026 NXP\n Uses LGPL-3.0 libraries"
-            color: "Black"
-            font.family: "Nunito"
-            font.pointSize: convertDoubleToInt(10)
+
+        ScrollView {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+
+            ColumnLayout {
+                width: parent.width
+                spacing: 0
+
+                // Categories Section
+                MenuSection {
+                    Layout.fillWidth: true
+                    title: "Categories"
+
+                    SwipeView {
+                        id: view
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 400
+                        currentIndex: 0
+                        interactive: false
+                        clip: true
+
+                        // First menu page
+                        Item {
+                            ListView {
+                                id: firstMenuList
+                                anchors.fill: parent
+                                model: demoqmlmodule.listFirstMenu
+                                clip: true
+
+                                delegate: ItemDelegate {
+                                    width: ListView.view.width
+                                    height: 56
+
+                                    background: Rectangle {
+                                        color: parent.hovered ? ThemeManager.borderColor() : "transparent"
+                                    }
+
+                                    contentItem: RowLayout {
+                                        spacing: 16
+
+                                        Image {
+                                            Layout.preferredWidth: 24
+                                            Layout.preferredHeight: 24
+                                            source: modelData === ThemeManager.navBack ? "../assets/chevron-left-solid.svg" : ""
+                                            fillMode: Image.PreserveAspectFit
+                                            visible: source != ""
+                                        }
+
+                                        Label {
+                                            Layout.fillWidth: true
+                                            text: modelData
+                                            font.pixelSize: 16
+                                            elide: Text.ElideRight
+                                            color: ThemeManager.textColor()
+                                        }
+
+                                        Image {
+                                            Layout.preferredWidth: 20
+                                            Layout.preferredHeight: 20
+                                            source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/chevron-right.svg" : "qrc:/assets/light/chevron-right.svg"
+                                            fillMode: Image.PreserveAspectFit
+                                            visible: modelData !== ThemeManager.navBack && modelData !== ThemeManager.navAllDemos
+                                            opacity: 0.4
+                                        }
+                                    }
+
+                                    onClicked: {
+                                        if (modelData === ThemeManager.navBack) {
+                                            drawer.close()
+                                        } else if (modelData === ThemeManager.navAllDemos) {
+                                            // Clear all filters
+                                            demoqmlmodule.firstMenuItem = ""
+                                            demoqmlmodule.secondMenuItem = ""
+                                            drawer.close()
+                                        } else {
+                                            // Set category and show second menu
+                                            demoqmlmodule.firstMenuItem = modelData
+                                            view.currentIndex = 1
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Second menu page
+                        Item {
+                            ListView {
+                                id: secondMenuList
+                                anchors.fill: parent
+                                model: demoqmlmodule.listSecondMenu
+                                clip: true
+
+                                delegate: ItemDelegate {
+                                    width: ListView.view.width
+                                    height: 56
+
+                                    background: Rectangle {
+                                        color: parent.hovered ? ThemeManager.borderColor() : "transparent"
+                                    }
+
+                                    contentItem: RowLayout {
+                                        spacing: 16
+
+                                        Image {
+                                            Layout.preferredWidth: 24
+                                            Layout.preferredHeight: 24
+                                            source: modelData === ThemeManager.navBack ? "../assets/chevron-left-solid.svg" : ""
+                                            fillMode: Image.PreserveAspectFit
+                                            visible: source != ""
+                                        }
+
+                                        Label {
+                                            Layout.fillWidth: true
+                                            text: modelData
+                                            font.pixelSize: 16
+                                            elide: Text.ElideRight
+                                            color: ThemeManager.textColor()
+                                        }
+                                    }
+
+                                    onClicked: {
+                                        if (modelData === ThemeManager.navBack) {
+                                            // Go back to first menu
+                                            view.currentIndex = 0
+                                        } else if (modelData === ThemeManager.navAllDemos) {
+                                            // Show all demos in this category
+                                            demoqmlmodule.secondMenuItem = ""
+                                            drawer.close()
+                                        } else {
+                                            // Filter by subcategory
+                                            demoqmlmodule.secondMenuItem = modelData
+                                            drawer.close()
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 1
+                    color: ThemeManager.borderColor()
+                }
+
+                // Settings Section
+                MenuSection {
+                    Layout.fillWidth: true
+                    title: "Settings"
+
+                    ItemDelegate {
+                        width: parent.width
+                        height: 56
+
+                        background: Rectangle {
+                            color: parent.hovered ? ThemeManager.borderColor() : "transparent"
+                        }
+
+                        contentItem: RowLayout {
+                            spacing: 16
+
+                            Image {
+                                Layout.preferredWidth: 24
+                                Layout.preferredHeight: 24
+                                source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/wifi.svg" : "qrc:/assets/light/wifi.svg"
+                                fillMode: Image.PreserveAspectFit
+                            }
+
+                            Label {
+                                Layout.fillWidth: true
+                                text: "WiFi Settings"
+                                font.pixelSize: 16
+                                color: ThemeManager.textColor()
+                            }
+                        }
+
+                        onClicked: {
+                            drawer.close()
+                            root.wifiSettingsRequested()
+                        }
+                    }
+
+                    ItemDelegate {
+                        width: parent.width
+                        height: 56
+
+                        background: Rectangle {
+                            color: "transparent"
+                        }
+
+                        contentItem: RowLayout {
+                            spacing: 16
+
+                            Image {
+                                Layout.preferredWidth: 24
+                                Layout.preferredHeight: 24
+                                source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/theme.svg" : "qrc:/assets/light/theme.svg"
+                                fillMode: Image.PreserveAspectFit
+                            }
+
+                            Label {
+                                Layout.fillWidth: true
+                                text: "Dark Mode"
+                                font.pixelSize: 16
+                                color: ThemeManager.textColor()
+                            }
+
+                            Switch {
+                                id: darkModeSwitch
+                                checked: ThemeManager.theme === Material.Dark
+                                onToggled: {
+                                    ThemeManager.theme = checked ? Material.Dark : Material.Light
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 1
+                    color: ThemeManager.borderColor()
+                }
+
+                // About & Help Section
+                MenuSection {
+                    Layout.fillWidth: true
+                    title: "Information"
+
+                    // Ethernet IP address (always shown; "Not connected" when down)
+                    RowLayout {
+                        width: parent.width
+                        Layout.fillWidth: true
+                        spacing: 16
+                        Layout.leftMargin: 16
+                        Layout.rightMargin: 16
+                        Layout.topMargin: 8
+
+                        Image {
+                            Layout.preferredWidth: 24
+                            Layout.preferredHeight: 24
+                            source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/web.svg" : "qrc:/assets/light/web.svg"
+                            fillMode: Image.PreserveAspectFit
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            text: "Ethernet"
+                            font.pixelSize: 15
+                            color: ThemeManager.textColor()
+                        }
+
+                        Label {
+                            text: wifiManager.ethernetAddress !== "" ? wifiManager.ethernetAddress : "Not connected"
+                            font.pixelSize: 14
+                            font.family: "monospace"
+                            color: wifiManager.ethernetAddress !== "" ? ThemeManager.textColor() : ThemeManager.textSecondaryColor()
+                        }
+                    }
+
+                    // WiFi IP address (always shown; "Not connected" when down)
+                    RowLayout {
+                        width: parent.width
+                        Layout.fillWidth: true
+                        spacing: 16
+                        Layout.leftMargin: 16
+                        Layout.rightMargin: 16
+                        Layout.bottomMargin: 8
+
+                        Image {
+                            Layout.preferredWidth: 24
+                            Layout.preferredHeight: 24
+                            source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/wifi.svg" : "qrc:/assets/light/wifi.svg"
+                            fillMode: Image.PreserveAspectFit
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            text: "Wi-Fi"
+                            font.pixelSize: 15
+                            color: ThemeManager.textColor()
+                        }
+
+                        Label {
+                            text: wifiManager.wifiAddress !== "" ? wifiManager.wifiAddress : "Not connected"
+                            font.pixelSize: 14
+                            font.family: "monospace"
+                            color: wifiManager.wifiAddress !== "" ? ThemeManager.textColor() : ThemeManager.textSecondaryColor()
+                        }
+                    }
+
+                    Rectangle {
+                        Layout.fillWidth: true
+                        height: 1
+                        color: ThemeManager.borderColor()
+                    }
+
+                    ItemDelegate {
+                        width: parent.width
+                        height: 56
+
+                        background: Rectangle {
+                            color: parent.hovered ? ThemeManager.borderColor() : "transparent"
+                        }
+
+                        contentItem: RowLayout {
+                            spacing: 16
+
+                            Image {
+                                Layout.preferredWidth: 24
+                                Layout.preferredHeight: 24
+                                source: ThemeManager.theme === Material.Dark ? "qrc:/assets/dark/info.svg" : "qrc:/assets/light/info.svg"
+                                fillMode: Image.PreserveAspectFit
+                            }
+
+                            Label {
+                                Layout.fillWidth: true
+                                text: "About GoPoint"
+                                font.pixelSize: 16
+                                color: ThemeManager.textColor()
+                            }
+                        }
+
+                        onClicked: {
+                            drawer.close()
+                            root.aboutRequested()
+                        }
+                    }
+
+                }
+            }
+        }
+
+        // Footer
+        Pane {
+            Layout.fillWidth: true
+
+            background: Rectangle {
+                color: ThemeManager.theme === Material.Dark ? ThemeManager.darkSurface : Material.color(Material.Grey, Material.Shade100)
+            }
+
+            ColumnLayout {
+                width: parent.width
+                spacing: 8
+
+                Button {
+                    Layout.fillWidth: true
+                    text: "Quit Application"
+                    flat: true
+                    Material.foreground: Material.color(Material.Red)
+
+                    contentItem: RowLayout {
+                        spacing: 12
+
+                        Image {
+                            Layout.preferredWidth: 20
+                            Layout.preferredHeight: 20
+                            source: ThemeManager.iconPath("exit")
+                            fillMode: Image.PreserveAspectFit
+                        }
+
+
+                        Label {
+                            text: "Quit Application"
+                            color: Material.color(Material.Red)
+                        }
+                    }
+
+                    onClicked: Qt.quit()
+                }
+            }
         }
     }
 }

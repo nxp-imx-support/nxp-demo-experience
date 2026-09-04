@@ -1,0 +1,22 @@
+#############################################################################
+##
+## Copyright 2026 NXP
+##
+## SPDX-License-Identifier: BSD-3-Clause
+##
+#############################################################################
+
+PROJECT_NAME           = "GoPoint for i.MX Applications Processors"
+PROJECT_NUMBER         = "5.0"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = main.cpp engine tui
+RECURSIVE              = YES
+FILE_PATTERNS          = *.cpp *.h
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+GENERATE_LATEX         = NO
+GENERATE_HTML          = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
+JAVADOC_AUTOBRIEF      = YES
+OPTIMIZE_OUTPUT_FOR_C  = NO

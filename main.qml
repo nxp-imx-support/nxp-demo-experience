@@ -3,7 +3,7 @@
 ** Copyright (C) 2016 The Qt Company Ltd.
 ** Contact: https://www.qt.io/licensing/
 **
-** Copyright 2019-2021, 2023-2024 NXP
+** Copyright 2019-2021, 2023-2026 NXP
 **
 ** This file is part of the examples of the Qt Toolkit.
 **
@@ -50,56 +50,75 @@
 **
 ****************************************************************************/
 
-import QtQuick 2.12
-import QtQuick.Window 2.12
-import QtQuick.Controls 2.12
+import QtQuick
+import QtQuick.Window
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Controls.Material
+import com.nxp.appinfo 1.0
 import com.nxp.demopage 1.0
+import com.nxp.theme 1.0
 import "gui"
 
-//Top level element
 ApplicationWindow {
     id: appWindow
     visible: true
-    width: swidth
-    height: sheight
-    maximumWidth: swidth
-    maximumHeight: sheight
-    minimumWidth: swidth
-    minimumHeight: sheight
 
-    title: "GoPoint for i.MX Applications Processors"
+    visibility: Window.Maximized
 
+    minimumWidth: 800
+    minimumHeight: 600
 
-    function convertDoubleToInt (x) {
-        return x < 0 ? Math.ceil(x) : Math.floor(x);
+    width: 1280
+    height: 720
+
+    title: AppInfo.fullTitle
+
+    Material.theme: ThemeManager.theme
+    Material.accent: ThemeManager.accentBlue
+    Material.primary: ThemeManager.theme === Material.Dark ? ThemeManager.darkSurface : ThemeManager.accentBlue
+    Material.background: ThemeManager.backgroundColor()
+
+    // Responsive breakpoints
+    readonly property bool isCompact: width < 960
+    readonly property bool isMedium: width >= 960 && width < 1440
+    readonly property bool isExpanded: width >= 1440
+
+    // Responsive sizing
+    readonly property int drawerWidth: Math.min(width * 0.8, 280)
+
+    background: Rectangle {
+        color: ThemeManager.backgroundColor()
     }
 
-    menuBar: BorderImage{
-        id: menuBar
-        width: appWindow.width
-        height: colorBar.height + mainMenu.height
+    header: ColumnLayout {
+        spacing: 0
 
-        ColorBar{
-            id: colorBar
-            height: convertDoubleToInt(appWindow.height * 0.010)
+        // Color bar
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 4
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.10; color: ThemeManager.nxpOrange }
+                GradientStop { position: 0.45; color: ThemeManager.nxpGreen }
+                GradientStop { position: 0.55; color: ThemeManager.nxpGreen }
+                GradientStop { position: 0.90; color: ThemeManager.nxpCyan }
+            }
         }
-        MainMenu{
-            id: mainMenu
+
+        // Main menu
+        MainMenu {
+            Layout.fillWidth: true
         }
     }
 
-    SwipeView {
-        id: swipeView
+    DemoPage {
+        id: demoPageComponent
         anchors.fill: parent
-        currentIndex: 0
-        Loader {
-            id: demoPage
-            active: false
-            onLoaded:  item.init()
-            DemoPage { }
-        }
     }
-    DemoQmlModule{
+
+    DemoQmlModule {
         id: demoqmlmodule
     }
 }
