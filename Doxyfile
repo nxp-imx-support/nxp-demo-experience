@@ -7,7 +7,7 @@
 #############################################################################
 
 PROJECT_NAME           = "GoPoint for i.MX Applications Processors"
-PROJECT_NUMBER         = "5.0"
+PROJECT_NUMBER         = "5.1"
 OUTPUT_DIRECTORY       = docs
 INPUT                  = main.cpp engine tui
 RECURSIVE              = YES

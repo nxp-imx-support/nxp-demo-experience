@@ -90,9 +90,39 @@ public:
      */
     QMap<QString, QStringList> getCommandList() const { return commandList; }
 
+    /**
+     * @brief Decide whether a demo's "compatible" field covers a given board.
+     *
+     * demos.json's "compatible" field is a comma-separated list of SoC
+     * tokens, e.g. "imx8mp, imx93, imx95". This performs exact,
+     * case-insensitive token membership, NOT substring matching.
+     *
+     * This exists as a separate, statically testable function (see
+     * tests/test_demopage_boardmatch.cpp) because a previous
+     * implementation used QString::contains(board) directly against the
+     * whole "compatible" string, which has two failure modes fixed here:
+     *   1. QString::contains(board) is a SUBSTRING test. Boards whose
+     *      short token is itself a prefix of a longer token (e.g. board
+     *      "imx95" vs. token "imx952", or the launcher's derived
+     *      "imx8qm"/"imx8qxp" vs. the shipped tokens "imx8qmmek"/
+     *      "imx8qxpc0mek") would incorrectly match, leaking demos meant
+     *      for one SoC family onto a related-but-different board.
+     *   2. QString::contains("") is always true in Qt, so a demo with an
+     *      empty "compatible" field was silently offered on every board
+     *      instead of none.
+     *
+     * @param compatible The demo's raw "compatible" field, e.g. "imx8mp, imx95".
+     * @param board The board token derived from the local hostname, e.g. "imx95".
+     * @return true only if "board" appears as one of the comma-separated
+     *         tokens in "compatible" (case-insensitive, whitespace-trimmed).
+     *         Returns false for an empty/blank "compatible" field.
+     */
+    static bool isCompatibleWithBoard(const QString &compatible, const QString &board);
+
 signals:
     /** @brief Emitted when the first-level menu selection changes. */
     void firstMenuItemChanged();
+
     /** @brief Emitted when the second-level menu selection changes. */
     void secondMenuItemChanged();
     /** @brief Emitted when the second-level menu list needs to refresh. */

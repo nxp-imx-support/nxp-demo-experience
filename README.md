@@ -4,7 +4,7 @@
 [![Target badge](https://img.shields.io/badge/Target-i.MX_Applications_Processors-blue)](https://www.nxp.com/products/processors-and-microcontrollers/arm-processors/i-mx-applications-processors:IMX_HOME)
 ![Language badge](https://img.shields.io/badge/Language-C%2B%2B17%20%2F%20QML-orange)
 ![Build badge](https://img.shields.io/badge/Build-CMake-064F8C)
-![Version badge](https://img.shields.io/badge/Version-5.0-green)
+![Version badge](https://img.shields.io/badge/Version-5.1-green)
 
 > **NOTE:** The NXP Demo Experience is now GoPoint for i.MX Applications Processors.
 
@@ -158,23 +158,29 @@ image when the `fsl-imx-xwayland` distribution is selected on supported devices.
 packagegroup-imx-gopoint
 ```
 
-The table below lists the GoPoint framework components for the `lf-6.18.37_2.1.0` release.
+The table below lists the GoPoint framework components for the `lf-6.18.54_2.2.0` release.
 
 | Name | Branch |
 |---|---|
-| `nxp-demo-experience` | `lf-6.18.37_2.1.0` |
-| `nxp-demo-experience-demos-list` | `lf-6.18.37_2.1.0` |
-| `nxp-demo-experience-assets` | `lf-6.18.37_2.1.0` |
-| `meta-nxp-demo-experience` | `wrynose-6.18.37-2.1.0` |
+| `nxp-demo-experience` | `lf-6.18.54_2.2.0` |
+| `nxp-demo-experience-demos-list` | `lf-6.18.54_2.2.0` |
+| `nxp-demo-experience-assets` | `lf-6.18.54_2.2.0` |
+| `meta-nxp-demo-experience` | `wrynose-6.18.54-2.2.0` |
 
-The application version reported by this release is **5.0**, as set by `project(gopoint VERSION 5.0 ...)`
+The application version reported by this release is **5.1**, as set by `project(gopoint VERSION 5.1 ...)`
 in `CMakeLists.txt` and surfaced through `APP_VERSION` at runtime.
 
-> **NOTE:** Links in this file that point at the `lf-6.18.37_2.1.0` and `wrynose-6.18.37-2.1.0` branches
+> **NOTE:** Links in this file that point at the `lf-6.18.54_2.2.0` and `wrynose-6.18.54-2.2.0` branches
 > of the public GitHub mirror resolve only after those release branches are published to the mirror.
 
 For the list of supported boards, see the
-[supported boards table in meta-nxp-demo-experience](https://github.com/nxp-imx-support/meta-nxp-demo-experience/blob/wrynose-6.18.37-2.1.0/README.md#supported-boards).
+[supported boards table in meta-nxp-demo-experience](https://github.com/nxp-imx-support/meta-nxp-demo-experience/blob/wrynose-6.18.54-2.2.0/README.md#supported-boards).
+
+### Changes in the lf-6.18.54_2.2.0 release
+
+- Bumped the application version to 5.1.
+- Fixed board matching so that SoC identifiers are compared as whole tokens. For example, `imx95` no longer
+  matches `imx952`, so demos are no longer offered on boards they were not built for.
 
 ### Changes in the lf-6.18.37_2.1.0 release
 
@@ -221,11 +227,11 @@ deployment.
    cd nxp-demo-experience
    ```
 
-2. Check out the branch that matches your BSP release. For the `lf-6.18.37_2.1.0` release, use the
-   `lf-6.18.37_2.1.0` branch.
+2. Check out the branch that matches your BSP release. For the `lf-6.18.54_2.2.0` release, use the
+   `lf-6.18.54_2.2.0` branch.
 
    ```bash
-   git checkout lf-6.18.37_2.1.0
+   git checkout lf-6.18.54_2.2.0
    ```
 
 3. Confirm which branch you are on before building.
@@ -444,7 +450,7 @@ scp -r scripts/* root@<EVK_IP_ADDRESS>:/opt/gopoint-apps/scripts/wifi/
 | Task | Command |
 |---|---|
 | Clone the repository | `git clone https://github.com/nxp-imx-support/nxp-demo-experience.git` |
-| Switch to the release branch | `git checkout lf-6.18.37_2.1.0` |
+| Switch to the release branch | `git checkout lf-6.18.54_2.2.0` |
 | Check working tree state | `git status` |
 | Set up the SDK environment | `source /opt/fsl-imx-xwayland/6.18-whinlatter/environment-setup-armv8a-poky-linux` |
 | Configure the build | `cmake -B build` |
@@ -476,7 +482,7 @@ Generated documentation is written to the `docs/` directory, which is excluded f
 
 ## Known Issues and Workarounds
 
-The following issues apply to the `lf-6.18.37_2.1.0` release.
+The following issues apply to the `lf-6.18.54_2.2.0` release.
 
 | Issue | Workaround |
 |---|---|
@@ -532,7 +538,7 @@ channel for this project.
 When you report an issue, include the following so it can be reproduced:
 
 - Your board and SoC, for example i.MX 95 EVK.
-- The BSP release you are running, for example `lf-6.18.37_2.1.0`.
+- The BSP release you are running, for example `lf-6.18.54_2.2.0`.
 - The branch of this repository that you built from.
 - The GoPoint version reported in the About dialog, for example 5.0.
 - The exact command you ran and the full console output.

@@ -26,9 +26,23 @@
 #include "Demo.h"
 #include "NavConstants.h"
 
+bool DemoPage::isCompatibleWithBoard(const QString &compatible, const QString &board)
+{
+    if (compatible.trimmed().isEmpty() || board.trimmed().isEmpty())
+        return false;
+
+    const QStringList tokens = compatible.split(',', Qt::SkipEmptyParts);
+    for (const QString &token : tokens) {
+        if (token.trimmed().compare(board.trimmed(), Qt::CaseInsensitive) == 0)
+            return true;
+    }
+    return false;
+}
+
 DemoPage::DemoPage(QObject *parent) : QObject(parent)
 {
     modelDemo = new DemoModel(this);
+
     filterModel = new DemoFilterModel(this);
     filterModel->setSourceModel(modelDemo);
 
@@ -194,8 +208,9 @@ void DemoPage::loadJsonData()
 
             for(int k = 0; k < ja2.count(); k++){
                 const QJsonObject demoObj = ja2[k].toObject();
-                if (demoObj["compatible"].toString().contains(board)){
+                if (isCompatibleWithBoard(demoObj["compatible"].toString(), board)){
                     // Register the demo as demo object
+
                     firstLevelMenu.append(firstLevel);
                     secondLevelMenu.append(secondLevel);
 
